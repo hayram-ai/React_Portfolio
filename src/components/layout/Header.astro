@@ -12,7 +12,7 @@ const { github, githubIconName, linkedin, linkedinIconName, leetcode, leetcodeIc
 const base = import.meta.env.BASE_URL;
 
 const currentPath = Astro.url.pathname;
-const routes = [base, base + "portfolio", base + "about-me"];
+const routes = [base, base + "portfolio", base + "about", base + "projects"];
 const isActiveRoute = routes.includes(currentPath);
 
 const navItems = isActiveRoute ? ["home", "experience", "projects", "about"] : ["home", "about"];

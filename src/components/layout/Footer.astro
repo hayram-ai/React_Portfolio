@@ -7,7 +7,6 @@ const [staticData] = await getCollection("staticData");
 const {
   github,
   alias,
-  instagram,
   email,
   
   linkedin,
@@ -15,7 +14,6 @@ const {
   linkedinIconName,
   leetcode,
   leetcodeIconName,
-  instagramIconName,
   githubIconName,
 } = staticData.data;
 ---
@@ -49,12 +47,6 @@ const {
         iconName={emailIconName}
         label={`Send email to ${email}`}
       />
-      <Social
-        link={instagram}
-        iconName={instagramIconName}
-        label={`Visit ${alias} on Instagram`}
-      />
-   
       <Social
         link={github}
         iconName={githubIconName}

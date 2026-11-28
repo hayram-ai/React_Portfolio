@@ -1,27 +1,23 @@
 {
-  "profileImage": "/React_Portfolio/images/profile.jpg",
-  "profileAlt": "Photo of Fernando Aldair López Ponce (EFEELE) for the blog",
-  "profileLink": "/React_Portfolio/about-me",
-  "profileTitle": "FullStack Developer",
-  "profileName": "Hay Ram",
-  "github": "https://github.com/Ram-Devopss",
-  "githubText": "Do you like this blog's design?",
+  "profileImage": "/React_Portfolio/images/profile1.jpg",
+  "profileAlt": "Portrait of Hayram, Python and Generative AI Engineer",
+  "profileLink": "/React_Portfolio/about/",
+  "profileTitle": "Python Developer | Generative AI Engineer",
+  "profileName": "Hayram",
+  "github": "https://github.com/hayram-ai",
+  "githubText": "Explore my GitHub projects",
   "portfolioImage": "/React_Portfolio/images/portfolio.jpg",
-  "email": "ramdevops2005@gmail.com",
-  "linkedin": "https://www.linkedin.com/in/ramdevops/",
-  "instagram": "https://www.instagram.com/hello.ramm/",
-  "youtube": "https://www.youtube.com/@efeeledev",
-  "alias": "EFEELE",
+  "email": "hayram.aiengineer@gmail.com",
+  "linkedin": "https://linkedin.com/in/hayram-ai",
+  "alias": "Hayram",
   "contactSectionTitle": "Ready to take your idea to the next level?",
   "contactSectionSubtitle": "Let's work together.",
   "contactSectionButtonText": "Contact Me",
   "contactSectionButtonIcon": "paperplane",
   "techsTitle": "TECHS",
-  "instagramIconName": "instagram",
-  "youtubeIconName": "youtube",
   "githubIconName": "github",
   "linkedinIconName": "linkedin",
-  "leetcode": "https://leetcode.com/u/hello-ramm/",
+  "leetcode": "https://leetcode.com/u/HayRam",
   "leetcodeIconName": "leetcode",
   "emailIconName": "envelope",
   "hobbies": [
@@ -32,10 +28,10 @@
     "Movies",
     "Board Games"
   ],
-  "pageTitle": "Portfolio of Ram",
-  "pageDescription": "Is a modern, minimalist template crafted for developers and digital creatives.",
+  "pageTitle": "Hayram | Python & Generative AI Engineer",
+  "pageDescription": "Python backend and Generative AI engineer building production LLM, RAG, agentic AI, and cloud applications.",
   "OGImage": {
-    "url": "/React_Portfolio/images/imagedefault.webp",
-    "alt": ""
+    "url": "/React_Portfolio/images/profile1.jpg",
+    "alt": "Portrait of Hayram, Python and Generative AI Engineer"
   }
 }

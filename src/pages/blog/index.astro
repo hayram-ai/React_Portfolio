@@ -1,22 +1,128 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Hero from "../../components/blog/Hero.astro";
-import Tags from "../../components/blog/Tags.astro";
-import ListPosts from "../../components/blog/ListPosts.astro";
-const pageTitle = "Web Development and Technology Blog | Fernando López | EFEELE";
-const description = "Welcome to my blog, where I share my passion for frontend development, web design, and the latest technology trends.";
-const ogimage ={
-    url: "/images/blogimage.webp",
-    alt: "EFEELE.dev logo with green background and light effect. Text: 'Web Development and Technology Blog' and URL 'www.efeele.dev'."
-};
+import PortfolioNav from "../../components/portfolio/PortfolioNav.astro";
+import PortfolioFooter from "../../components/portfolio/PortfolioFooter.astro";
+import PortfolioLoader from "../../components/portfolio/PortfolioLoader.astro";
+import { medicalAiProjects, portfolioBase, portfolioProfile } from "../../utils/portfolio";
+
+const linkedinPosts = [
+    {
+        title: "A visit to Google’s Bangalore campus",
+        category: "Community / Technology",
+        summary: "A personal note on visiting Google’s Bangalore campus and learning from the people and culture there.",
+        url: "https://lnkd.in/p/dMmdCMDx",
+        kind: "FIELD NOTE",
+    },
+    {
+        title: "AI software development with React",
+        category: "AI / Software development",
+        summary: "A LinkedIn post tagged around AI, software development, ReactJS, and artificial intelligence.",
+        url: "https://lnkd.in/p/dxd5Rivt",
+        kind: "LINKEDIN POST",
+    },
+    {
+        title: "AI agents for business",
+        category: "Generative AI / Agents",
+        summary: "A post exploring the intersection of artificial intelligence for business and AI agents.",
+        url: "https://lnkd.in/p/dQkgKEe4",
+        kind: "LINKEDIN POST",
+    },
+    {
+        title: "Python Data Structures and Algorithms",
+        category: "Learning / Certificate",
+        summary: "Certificate of completion for Python Data Structures and Algorithms, shared on LinkedIn.",
+        url: "https://lnkd.in/p/dPKUH3HP",
+        kind: "CERTIFICATE",
+    },
+];
+
+const certifications = [
+    { title: "Google Cloud Platform · Vertex AI", source: "Google Cloud Skills", type: "Cloud" },
+    { title: "Agentic AI Fundamentals", source: "LinkedIn Learning · Sep 2025", type: "Generative AI" },
+    { title: "Advanced NLP with Python for Machine Learning", source: "LinkedIn Learning · Sep 2025", type: "NLP" },
+    { title: "Advanced Python Projects: Build AI Applications", source: "LinkedIn Learning · Sep 2025", type: "Python" },
+    { title: "Full-Stack Deep Learning with Python", source: "LinkedIn Learning · Sep 2025", type: "Deep learning" },
+    { title: "Python Data Structures and Algorithms", source: "LinkedIn Learning · certificate post", type: "Algorithms", url: "https://lnkd.in/p/dPKUH3HP" },
+    { title: "Skill Certificate", source: "HackerRank · Oct 2024", type: "Skills" },
+];
 ---
 
-<Layout  pageTitle={pageTitle} description={description} ogimage={ogimage}>
-   
-    <Hero />
-    <Tags />
-    <div class="px-8 max-sm:px-4">
-        <ListPosts />
-    </div>
+<Layout
+    pageTitle="Notes & Projects | Hayram"
+    description="Hayram’s LinkedIn posts, AI/ML projects, and technical certifications."
+    ogimage={{ alt: "Portrait of Hayram", url: `${portfolioBase}images/profile1.jpg` }}
+    hideChrome={true}
+>
+    <main class="portfolio-site blog-hub">
+        <PortfolioLoader />
+        <PortfolioNav active="blog" />
 
+        <section class="blog-hero">
+            <div class="blog-hero-copy">
+                <p class="status-line"><span class="status-dot"></span> FIELD NOTES / ENGINEERING</p>
+                <h1>Ideas, learning,<br /><em>in practice.</em></h1>
+                <p>AI and machine-learning projects, notes from LinkedIn, and a record of what I’m learning along the way.</p>
+                <div class="blog-social-links">
+                    <a href="https://www.linkedin.com/in/hayram-ai/recent-activity/all/" target="_blank" rel="noreferrer">LinkedIn activity <span>↗</span></a>
+                    <a href="https://github.com/hayram-ai" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a>
+                </div>
+            </div>
+            <div class="blog-profile-photo"><img src={portfolioProfile.image} alt="Portrait of Hayram" /><span>HAYRAM · CHENNAI</span></div>
+        </section>
+
+        <section class="blog-content-section">
+            <div class="blog-section-heading"><p>01 / LINKEDIN</p><h2>Posts & field notes</h2><a href="https://www.linkedin.com/in/hayram-ai/recent-activity/all/" target="_blank" rel="noreferrer">View all activity ↗</a></div>
+            <div class="linkedin-post-grid">
+                {linkedinPosts.map((post, index) => (
+                    <a class="linkedin-post-card reveal" href={post.url} target="_blank" rel="noreferrer">
+                        <div class="blog-card-top"><span>0{index + 1} / {post.kind}</span><b>↗</b></div>
+                        <p class="blog-card-category">{post.category}</p>
+                        <h3>{post.title}</h3>
+                        <p class="blog-card-summary">{post.summary}</p>
+                        <span class="blog-card-action">Open on LinkedIn <b>↗</b></span>
+                    </a>
+                ))}
+            </div>
+        </section>
+
+        <section class="blog-content-section github-medical-section">
+            <div class="blog-section-heading"><p>02 / GITHUB · AI & MACHINE LEARNING</p><h2>Health-tech experiments</h2><a href="https://github.com/hayram-ai?tab=repositories" target="_blank" rel="noreferrer">All repositories ↗</a></div>
+            <p class="medical-note">These repositories are software and machine-learning projects, not medical advice or diagnostic tools.</p>
+            <div class="medical-project-grid">
+                {medicalAiProjects.map((project, index) => (
+                    <a class="medical-project-card reveal" href={project.url} target="_blank" rel="noreferrer">
+                        <div class="medical-card-top"><span>GH / 0{index + 1}</span><b>↗</b></div>
+                        <h3>{project.title}</h3>
+                        <p>{project.description}</p>
+                        <div class="medical-tags">{project.stack.map((item) => <span>{item}</span>)}</div>
+                    </a>
+                ))}
+            </div>
+        </section>
+
+        <section class="blog-content-section certification-section">
+            <div class="blog-section-heading"><p>03 / CONTINUOUS LEARNING</p><h2>Certifications</h2><a href="https://www.linkedin.com/in/hayram-ai/recent-activity/all/" target="_blank" rel="noreferrer">LinkedIn certificates & posts ↗</a></div>
+            <div class="certification-list">
+                {certifications.map((cert, index) => (
+                    <article class="certification-row reveal">
+                        <span class="certification-index">0{index + 1}</span>
+                        <div><h3>{cert.title}</h3><p>{cert.source}</p></div>
+                        <span class="certification-type">{cert.type}</span>
+                        {cert.url && <a href={cert.url} target="_blank" rel="noreferrer" aria-label={`View ${cert.title} on LinkedIn`}>↗</a>}
+                    </article>
+                ))}
+            </div>
+        </section>
+
+        <section class="blog-stack-section">
+            <div><p>04 / TECHNICAL STACK</p><h2>Only what I use<br /><em>for this work.</em></h2></div>
+            <div class="blog-stack-groups">
+                <div><h3>AI & LLMs</h3><p>Python · LangChain · RAG · MCP · AI agents · Prompt engineering</p></div>
+                <div><h3>Backend & data</h3><p>FastAPI · Django · Flask · REST APIs · PostgreSQL · MySQL · Airflow</p></div>
+                <div><h3>ML & cloud</h3><p>PyTorch · TensorFlow · scikit-learn · XGBoost · Vertex AI · AWS Bedrock · Docker</p></div>
+            </div>
+        </section>
+
+        <PortfolioFooter />
+    </main>
 </Layout>

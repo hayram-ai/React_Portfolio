@@ -46,11 +46,11 @@ const { frontmatter } = Astro.props;
 <div class="relative z-20 flex w-full rounded-full bg-mint-900 ">
   <div
     class="w-full aspect-square rounded-full bg-top bg-cover"
-    style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/profile.jpg)` }}
-    aria-label="Photo of Fernando Aldair López Ponce (EFEELE) for the blog"
+    style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/profile1.jpg)` }}
+    aria-label="Portrait of Hayram"
   >
     <a
-      href={import.meta.env.BASE_URL + "about-me"}
+      href={import.meta.env.BASE_URL + "about/"}
       class="flex h-full w-full"
       aria-label="View about me page"
     ></a>
@@ -71,20 +71,20 @@ const { frontmatter } = Astro.props;
             >
               <b
                 class="bg-linear-to-r from-riptide-400 to-mint-500 dark:to-mint-200 dark:from-riptide-300 text-transparent bg-clip-text"
-                >FullStack Developer</b
+                >Python & Generative AI Engineer</b
               > with <b
                 class="bg-linear-to-r from-riptide-400 to-mint-500 dark:to-mint-200 dark:from-riptide-300 text-transparent bg-clip-text"
-                >4.5 years of experience</b
-              >, passionate about Machine Learning and React, building smart, scalable solutions that bring ideas to life. 🚀
+                >5+ years of Python experience</b
+              >, building production LLM, RAG, and machine-learning applications. 🚀
 
             </p>
             <div class="mt-4 flex justify-center">
               <Button
-                link={import.meta.env.BASE_URL + "Ram_CV.pdf"}
-                text="Download CV"
+                link={import.meta.env.BASE_URL + "Resume.pdf"}
+                text="Download Resume"
                 iconName="download"
                 variant="default"
-                download="Ram_CV.pdf"
+                download="Hayram-Resume.pdf"
                 class="animate-pulse hover:animate-none ring-2 ring-blue-500 hover:ring-4 hover:ring-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.5)] hover:shadow-[0_0_25px_rgba(59,130,246,0.8)] transition-all duration-300"
               />
             </div>

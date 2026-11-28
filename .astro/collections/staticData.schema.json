@@ -41,14 +41,6 @@
           "type": "string",
           "format": "uri"
         },
-        "instagram": {
-          "type": "string",
-          "format": "uri"
-        },
-        "youtube": {
-          "type": "string",
-          "format": "uri"
-        },
         "alias": {
           "type": "string"
         },
@@ -65,12 +57,6 @@
           "type": "string"
         },
         "techsTitle": {
-          "type": "string"
-        },
-        "instagramIconName": {
-          "type": "string"
-        },
-        "youtubeIconName": {
           "type": "string"
         },
         "githubIconName": {
@@ -129,16 +115,12 @@
         "email",
         "linkedin",
         "leetcode",
-        "instagram",
-        "youtube",
         "alias",
         "contactSectionTitle",
         "contactSectionSubtitle",
         "contactSectionButtonText",
         "contactSectionButtonIcon",
         "techsTitle",
-        "instagramIconName",
-        "youtubeIconName",
         "githubIconName",
         "linkedinIconName",
         "leetcodeIconName",

@@ -1,0 +1,67 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PortfolioNav from "../components/portfolio/PortfolioNav.astro";
+import PortfolioFooter from "../components/portfolio/PortfolioFooter.astro";
+import PortfolioLoader from "../components/portfolio/PortfolioLoader.astro";
+import { githubProjects, portfolioBase, portfolioProjects, portfolioProfile } from "../utils/portfolio";
+---
+
+<Layout
+  pageTitle="Projects | Hayram"
+  description="Selected AI, machine learning, data, and backend engineering projects by Hayram."
+  ogimage={{ alt: "Hayram's selected projects", url: `${portfolioBase}images/profile1.jpg` }}
+  hideChrome={true}
+>
+  <main class="portfolio-site subpage-site">
+    <PortfolioLoader />
+    <PortfolioNav active="projects" />
+    <section class="subpage-hero projects-hero">
+      <p class="status-line"><span class="status-dot"></span> FIELD NOTES / 2023—2026</p>
+      <h1>Ideas, built<br /><em>into systems.</em></h1>
+      <p>A selection of production-focused work across generative AI, forecasting, recommendations, and backend engineering.</p>
+    </section>
+
+    <section class="project-archive">
+      {portfolioProjects.map((project, index) => (
+        <article class="archive-project reveal">
+          <div class:list={["archive-visual", `archive-${project.visual}`]} aria-hidden="true">
+            <span class="archive-number">0{index + 1} / {project.year}</span>
+            <div class="archive-graphic">
+              {project.visual === "proconnect" && <><span class="graphic-orbit"></span><span class="graphic-core">P</span><span class="graphic-label">PREDICT / PLAN / PREPARE</span></>}
+              {project.visual === "taskflow" && <><span class="flow-step">REQUEST</span><span class="flow-line"></span><span class="flow-step flow-active">AGENT</span><span class="flow-line"></span><span class="flow-step">ACTION</span></>}
+              {project.visual === "ezytake" && <><span class="product-tile tile-one">E</span><span class="product-tile tile-two">+</span><span class="product-tile tile-three">01</span><span class="graphic-label">RECOMMENDATION ENGINE</span></>}
+              {project.visual === "findingnearby" && <><span class="map-pin">●</span><span class="map-route"></span><span class="map-node node-one"></span><span class="map-node node-two"></span><span class="graphic-label">DISCOVER / CONNECT / BOOK</span></>}
+            </div>
+            <a class="archive-open" href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`}>↗</a>
+          </div>
+          <div class="archive-copy">
+            <div class="archive-title"><div><p>{project.type}</p><h2>{project.name}</h2><h3>{project.title}</h3></div><span>{project.year}</span></div>
+            <p class="archive-description">{project.description}</p>
+            <div class="project-tags">{project.stack.map((item) => <span>{item}</span>)}</div>
+            <a class="inline-arrow" href={project.url} target="_blank" rel="noreferrer">Visit project <span>↗</span></a>
+          </div>
+        </article>
+      ))}
+    </section>
+    <section class="github-work-section">
+      <div class="section-topline reveal"><div><span>OPEN SOURCE / GITHUB</span><h2>More work,<br /><em>in the open.</em></h2></div><a class="inline-arrow" href={portfolioProfile.links[0].url} target="_blank" rel="noreferrer">All GitHub repositories <span>↗</span></a></div>
+      <div class="github-project-grid">
+        {githubProjects.map((project, index) => (
+          <a class="github-project-card reveal" href={project.url} target="_blank" rel="noreferrer">
+            <div class="github-project-top"><span>GH / 0{index + 1}</span><b aria-hidden="true">↗</b></div>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <span class="github-project-language">{project.language}</span>
+          </a>
+        ))}
+      </div>
+      <div class="activity-links">
+        <p>POSTS & UPDATES</p>
+        <a href="https://www.linkedin.com/in/hayram-ai/recent-activity/all/" target="_blank" rel="noreferrer">LinkedIn activity <span>↗</span></a>
+        <a href="https://github.com/hayram-ai?tab=repositories" target="_blank" rel="noreferrer">GitHub updates <span>↗</span></a>
+      </div>
+    </section>
+    <section class="archive-contact reveal"><p>HAVE A CHALLENGE WORTH SOLVING?</p><a href="mailto:hayram.aiengineer@gmail.com">Let’s talk <span>↗</span></a></section>
+    <PortfolioFooter />
+  </main>
+</Layout>

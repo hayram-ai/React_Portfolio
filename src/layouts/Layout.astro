@@ -5,24 +5,34 @@ import Footer from "../components/layout/Footer.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 
 const {
-  pageTitle = "HayRam | React Portfolio 🚀",
-  description = "Welcome to my portfolio — I build modern web apps, AI solutions, and share my journey as a developer.",
+  pageTitle = "Hayram | Python & Generative AI Engineer",
+  description = "Python backend and Generative AI engineer building LLM applications, RAG systems, and AI agents.",
+  hideChrome = false,
   ogimage = {
-    url: "/images/profile.jpg",
+    url: "/images/profile1.jpg",
     alt: "Profile image of Ram Developer",
   },
 } = Astro.props;
 
 const siteUrl = new URL(Astro.url).origin;
+const basePath = import.meta.env.BASE_URL;
+const siteRoot = Astro.site ?? `${siteUrl}${basePath}`;
+const pagePath = Astro.url.pathname.startsWith(basePath)
+  ? Astro.url.pathname.slice(basePath.length)
+  : Astro.url.pathname.replace(/^\/+/, "");
+const canonicalUrl = new URL(pagePath || "./", siteRoot).href;
+const imageUrl = new URL(
+  ogimage.url.startsWith(basePath)
+    ? ogimage.url.slice(basePath.length)
+    : ogimage.url.replace(/^\/+/, ""),
+  siteRoot,
+).href;
 const SEO = {
-  sitename: "Ram Developer | Portfolio 🚀",
-  url: siteUrl,
+  sitename: "Hayram | Python & Generative AI Engineer",
+  url: canonicalUrl,
   locale: "en_US",
-  author: "Ram Developer",
-  twitter: "@yourTwitterHandle",
+  author: "Hayram",
 };
-
-const twitterimage = `${siteUrl}${ogimage.url}`;
 ---
 
 <html
@@ -35,25 +45,26 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
     <title>{pageTitle}</title>
     
     <!-- Favicon for different platforms -->
-    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" />
-    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" href="/android-chrome-192x192.png" sizes="192x192" />
-    <link rel="icon" href="/android-chrome-512x512.png" sizes="512x512" />
+    <link rel="icon" href={`${basePath}favicon-32x32.png`} sizes="32x32" />
+    <link rel="icon" href={`${basePath}favicon-16x16.png`} sizes="16x16" />
+    <link rel="icon" href={`${basePath}favicon.ico`} sizes="any" />
+    <link rel="apple-touch-icon" href={`${basePath}apple-touch-icon.png`} />
+    <link rel="icon" href={`${basePath}android-chrome-192x192.png`} sizes="192x192" />
+    <link rel="icon" href={`${basePath}android-chrome-512x512.png`} sizes="512x512" />
 
     <!-- Web manifest -->
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href={`${basePath}site.webmanifest`} />
 
     <!-- SEO Meta -->
     <meta name="description" content={description} />
     <meta name="author" content={SEO.author} />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={`${Astro.site}${Astro.url.pathname}`} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph / LinkedIn / Facebook -->
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${siteUrl}${ogimage.url}`} />
+    <meta property="og:image" content={imageUrl} />
     <meta property="og:image:alt" content={ogimage.alt} />
     <meta property="og:url" content={SEO.url} />
     <meta property="og:type" content="website" />
@@ -64,14 +75,12 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={twitterimage} />
+    <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={ogimage.alt} />
-    <meta name="twitter:site" content={SEO.twitter} />
-
-    <meta name="theme-color" content="#0E0E11" />
+    <meta name="theme-color" content="#080b12" />
 
     <!-- Sitemap -->
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href={`${basePath}sitemap-index.xml`} />
   </head>
   <body class="overflow-x-hidden">
     <SpeedInsights />
@@ -81,15 +90,17 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
       class="fixed top-0 left-0 w-full h-full pointer-events-none -z-1"
     ></div>
     
-    <Header />
+    {!hideChrome && <Header />}
 
-    <div class="min-h-[85vh]">
+    <div class={hideChrome ? "" : "min-h-[85vh]"}>
       <slot />
     </div>
 
-    <Footer />
-    <script>
-      import "../scripts/menu.js";
-    </script>
+    {!hideChrome && <Footer />}
+    {!hideChrome && (
+      <script>
+        import "../scripts/menu.js";
+      </script>
+    )}
   </body>
 </html>

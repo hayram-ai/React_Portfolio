@@ -1,0 +1,26 @@
+---
+import HelloRamSignature from "./HelloRamSignature.astro";
+---
+
+<div class="portfolio-loader" aria-hidden="true">
+  <HelloRamSignature class="loader-signature" speed={0.5} />
+  <p>PYTHON <span>·</span> GENERATIVE AI <span>·</span> CHENNAI</p>
+  <div class="loader-track"><span></span></div>
+</div>
+
+<script>
+  const loader = document.querySelector<HTMLElement>(".portfolio-loader");
+  const introKey = "hayram-portfolio-intro-seen";
+
+  if (loader && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    loader.remove();
+  } else if (loader) {
+    if (sessionStorage.getItem(introKey)) {
+      loader.remove();
+    } else {
+      sessionStorage.setItem(introKey, "true");
+      window.setTimeout(() => loader.classList.add("is-complete"), 1750);
+      window.setTimeout(() => loader.remove(), 2200);
+    }
+  }
+</script>

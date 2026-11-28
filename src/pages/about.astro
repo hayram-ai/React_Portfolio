@@ -1,0 +1,77 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PortfolioNav from "../components/portfolio/PortfolioNav.astro";
+import PortfolioFooter from "../components/portfolio/PortfolioFooter.astro";
+import PortfolioLoader from "../components/portfolio/PortfolioLoader.astro";
+import { portfolioBase, portfolioExperience, portfolioProfile, skillGroups } from "../utils/portfolio";
+---
+
+<Layout
+  pageTitle="About | Hayram"
+  description="Meet Hayram: Python backend and Generative AI engineer based in Chennai, India."
+  ogimage={{ alt: "Portrait of Hayram", url: `${portfolioBase}images/profile1.jpg` }}
+  hideChrome={true}
+>
+  <main class="portfolio-site subpage-site">
+    <PortfolioLoader />
+    <PortfolioNav active="about" />
+    <section class="about-intro">
+      <div class="about-heading">
+        <p class="status-line"><span class="status-dot"></span> PROFILE / 01</p>
+        <h1>Engineer by craft.<br /><em>Curious by default.</em></h1>
+        <p class="about-lede">I’m Hayram, a Python Backend and Generative AI Engineer in Chennai. I build production systems where language models, data, and useful software meet.</p>
+        <div class="about-contact-links">
+          <a href={`mailto:${portfolioProfile.email}`}>{portfolioProfile.email} <span>↗</span></a>
+          <a href={`tel:${portfolioProfile.phone.replaceAll(" ", "")}`}>{portfolioProfile.phone} <span>↗</span></a>
+          <a href={portfolioProfile.resume} download="Hayram-Resume.pdf">Download resume <span>↓</span></a>
+        </div>
+      </div>
+      <figure class="about-portrait"><img src={portfolioProfile.image} alt="Hayram, Python and Generative AI Engineer" /><figcaption>HAYRAM · CHENNAI, INDIA</figcaption></figure>
+    </section>
+
+    <section class="about-facts reveal">
+      <div><span>05+</span><p>years building with Python</p></div>
+      <div><span>03+</span><p>years in AI, ML, and NLP</p></div>
+      <div><span>10k+</span><p>inventory records in forecasting pipelines</p></div>
+      <div><span>30+</span><p>AI and software repositories maintained</p></div>
+    </section>
+
+    <section class="skills-section">
+      <div class="subsection-heading reveal"><p>01 / TOOLKIT</p><h2>Fluent across<br /><em>the stack.</em></h2></div>
+      <div class="skill-matrix">
+        {skillGroups.map((group, index) => (
+          <article class="skill-group reveal"><span>0{index + 1}</span><div><h3>{group.title}</h3><div class="skill-pills">{group.items.map((skill) => <span>{skill}</span>)}</div></div></article>
+        ))}
+      </div>
+    </section>
+
+    <section class="career-section" id="experience">
+      <div class="subsection-heading reveal"><p>02 / CAREER</p><h2>Making things<br /><em>work at scale.</em></h2></div>
+      <div class="career-list">
+        {portfolioExperience.map((job, index) => (
+          <article class="career-row reveal"><div class="career-meta"><span>0{index + 1}</span><time>{job.period}</time></div><div><h3>{job.role}</h3><p class="career-company">{job.company}</p><p class="career-description">{job.description}</p></div></article>
+        ))}
+      </div>
+    </section>
+
+    <section class="education-section">
+      <div class="subsection-heading reveal"><p>03 / CONTINUING FORWARD</p><h2>Learning is<br /><em>part of the work.</em></h2></div>
+      <div class="education-list reveal">
+        <div><span>2025 — 2027 · PURSUING</span><h3>Master of Computer Applications</h3><p>University of Madras</p></div>
+        <div><span>2022 — 2025 · 80%</span><h3>Bachelor of Computer Applications</h3><p>Apollo Arts and Science College · University of Madras</p></div>
+      </div>
+      <div class="certifications reveal"><p>CERTIFICATIONS & CONTINUOUS LEARNING</p><div><span>Google Cloud · Vertex AI</span><span>Agentic AI Fundamentals</span><span>Advanced NLP with Python</span><span>Advanced Python Applications</span><span>Full-Stack Deep Learning</span><span>Python Data Structures & Algorithms</span><span>HackerRank Skill Certificate</span></div></div>
+    </section>
+
+    <section class="community-section reveal">
+      <div><p>COMMUNITY</p><h3>Build together.<br />Share what works.</h3><span>Hackathon participant and coding-workshop organizer for DSA, Python, and AI. Led teams across academic and inter-college projects.</span></div>
+      <div><p>LANGUAGES</p><h3>English · Tamil<br />Hindi · German</h3><span>English: proficient · Tamil: native · German: learning</span></div>
+    </section>
+
+    <section class="about-social reveal">
+      <p>ELSEWHERE ON THE INTERNET</p>
+      {portfolioProfile.links.map((link, index) => <a href={link.url} target="_blank" rel="noreferrer"><span>0{index + 1}</span><strong>{link.label}</strong><b>↗</b></a>)}
+    </section>
+    <PortfolioFooter />
+  </main>
+</Layout>

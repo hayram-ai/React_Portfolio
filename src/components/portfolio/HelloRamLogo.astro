@@ -1,0 +1,8 @@
+---
+const { href } = Astro.props;
+import HelloRamSignature from "./HelloRamSignature.astro";
+---
+
+<a class="hello-ram-logo" href={href} aria-label="Hello, Ram home">
+  <HelloRamSignature class="hello-ram-nav-signature" speed={0.35} />
+</a>

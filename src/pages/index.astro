@@ -1,22 +1,364 @@
+
 ---
 import Layout from "../layouts/Layout.astro";
-import Experience from "../components/portfolio/Experience.astro";
-import HeroIndex from "../components/portfolio/HeroIndex.astro";
-import Contact from "../components/portfolio/Contact.astro";
-import ListProjects from "../components/portfolio/ListProjects.astro";
-import { getCollection } from "astro:content";
+import PortfolioNav from "../components/portfolio/PortfolioNav.astro";
+import PortfolioFooter from "../components/portfolio/PortfolioFooter.astro";
+import PortfolioLoader from "../components/portfolio/PortfolioLoader.astro";
+import HelloRamSignature from "../components/portfolio/HelloRamSignature.astro";
 
-const [staticData] = await getCollection("staticData");
-const { pageTitle, pageDescription, OGImage } = staticData.data;
+import {
+  portfolioBase,
+  portfolioExperience,
+  portfolioProfile,
+  portfolioProjects,
+} from "../utils/portfolio";
+
+const featuredProjects = portfolioProjects.slice(0, 3);
 ---
 
 <Layout
-  pageTitle={pageTitle}
-  description={pageDescription}
-  ogimage={{ alt: OGImage.alt, url: OGImage.url }}
+  pageTitle="Hayram | Python & Generative AI Engineer"
+  description="Python backend and Generative AI engineer building production LLM, RAG, agentic AI, and cloud applications."
+  ogimage={{
+    alt: "Hayram, Python and Generative AI Engineer",
+    url: `${portfolioBase}images/profile1.jpg`,
+  }}
+  hideChrome={true}
 >
-  <HeroIndex />
-  <Experience />
-  <ListProjects />
-  <Contact />
+  <main class="portfolio-site">
+    <PortfolioLoader />
+    <PortfolioNav active="home" />
+
+    <!-- HERO -->
+    <section class="home-hero">
+      <div class="hero-content">
+        <p class="status-line">
+          <span class="status-dot"></span>
+          Python · Generative AI · Chennai, India
+        </p>
+
+        <p class="hero-kicker">ENGINEERING THE NEXT</p>
+
+        <div class="hero-signature">
+          <HelloRamSignature mode="Hello, Ram" speed={0.7} />
+        </div>
+
+        <h1>
+          Intelligence,<br />
+          <span>in motion.</span>
+        </h1>
+
+        <p class="hero-summary">
+          I’m Hayram, a Python and Generative AI engineer building LLM
+          applications, agentic workflows, and reliable backend systems
+          for the real world.
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="neon-button" href={`${portfolioBase}projects/`}>
+            Explore projects
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            class="resume-link"
+            href={portfolioProfile.resume}
+            download="Hayram-Resume.pdf"
+          >
+            Download resume
+            <span aria-hidden="true">↓</span>
+          </a>
+
+          <a class="quiet-link" href={`${portfolioBase}about/`}>
+            More about me
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="hero-socials" aria-label="Social profiles">
+          {portfolioProfile.links.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>{link.short}</span>
+              {link.label}
+              <b aria-hidden="true">↗</b>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- HERO PORTRAIT -->
+      <div class="hero-art" aria-label="Portrait of Heyram">
+        <div class="art-index">HR / 01</div>
+
+        <div class="portrait-shell">
+          <img
+            src={portfolioProfile.image}
+            alt="Portrait of Heyram"
+          />
+        </div>
+
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+
+        <div class="hero-caption">
+          <span>BUILDING USEFUL INTELLIGENCE</span>
+          <strong>5<span>+</span></strong>
+          <small>years with Python</small>
+        </div>
+
+        <span class="hero-coordinate">
+          13° 04' N / 80° 16' E
+        </span>
+      </div>
+
+      <a class="scroll-cue" href="#signal">
+        <span></span>
+        Scroll to explore
+      </a>
+    </section>
+
+    <!-- THE SIGNAL -->
+    <section class="signal-section" id="signal">
+      <div class="section-overline reveal">
+        <span>01</span>
+        THE SIGNAL
+      </div>
+
+      <div class="signal-copy reveal">
+        <h2>
+          From raw data<br />
+          to <em>real impact.</em>
+        </h2>
+
+        <p>
+          Five-plus years working in Python, with three-plus years focused
+          on AI and machine learning. I connect models to products through
+          thoughtful APIs, useful agents, and cloud-ready systems.
+        </p>
+
+        <a class="inline-arrow" href={`${portfolioBase}about/`}>
+          Meet the engineer
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="signal-stats reveal">
+        <div>
+          <strong>10k<span>+</span></strong>
+          <p>inventory records in forecasting pipelines</p>
+        </div>
+
+        <div>
+          <strong>3<span>+</span></strong>
+          <p>years building AI and ML products</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS -->
+    <section class="home-work-section">
+      <div class="section-topline reveal">
+        <div>
+          <span>02 / SELECTED WORK</span>
+          <h2>
+            Systems with<br />
+            <em>a point of view.</em>
+          </h2>
+        </div>
+
+        <a class="inline-arrow" href={`${portfolioBase}projects/`}>
+          All projects
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="featured-projects">
+        {featuredProjects.map((project, index) => (
+          <a
+            class:list={[
+              "feature-project",
+              `feature-${project.visual}`,
+              "reveal",
+            ]}
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div class="feature-visual" aria-hidden="true">
+              <div class="visual-top">
+                <span>{project.name.toUpperCase()}</span>
+                <span>{project.year} / 0{index + 1}</span>
+              </div>
+
+              {project.visual === "proconnect" && (
+                <div class="forecast-ui">
+                  <div class="ui-label">
+                    DEMAND FORECAST / INVENTORY
+                  </div>
+
+                  <div class="chart-bars">
+                    <i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i>
+                  </div>
+
+                  <div class="chart-footer">
+                    <b>10k+</b>
+                    <span>RECORDS PROCESSED</span>
+                  </div>
+                </div>
+              )}
+
+              {project.visual === "taskflow" && (
+                <div class="agent-ui">
+                  <div class="agent-node">
+                    REQUEST<br />
+                    <b>RECEIVED</b>
+                  </div>
+
+                  <div class="agent-link"></div>
+
+                  <div class="agent-node active">
+                    AI AGENT<br />
+                    <b>ROUTING</b>
+                  </div>
+
+                  <div class="agent-link"></div>
+
+                  <div class="agent-node">
+                    SERVICE<br />
+                    <b>BOOKING</b>
+                  </div>
+                </div>
+              )}
+
+              {project.visual === "ezytake" && (
+                <div class="recommend-ui">
+                  <span>PERSONALIZED FOR YOU</span>
+
+                  <strong>
+                    Less search.<br />
+                    More <i>relevance.</i>
+                  </strong>
+
+                  <div>
+                    <b>01</b>
+                    <b>02</b>
+                    <b>03</b>
+                  </div>
+                </div>
+              )}
+
+              <span class="visual-open" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="feature-info">
+              <div>
+                <p>{project.type}</p>
+                <h3>{project.name}</h3>
+              </div>
+
+              <span>{project.year}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="home-experience">
+      <div class="section-topline reveal">
+        <div>
+          <span>03 / EXPERIENCE</span>
+          <h2>
+            Built in the<br />
+            <em>real world.</em>
+          </h2>
+        </div>
+
+        <a
+          class="inline-arrow"
+          href={`${portfolioBase}about/#experience`}
+        >
+          Full profile
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="experience-preview">
+        {portfolioExperience.slice(0, 3).map((job, index) => (
+          <a
+            class="experience-preview-row reveal"
+            href={`${portfolioBase}about/#experience`}
+          >
+            <span class="row-index">0{index + 1}</span>
+
+            <span class="row-period">
+              {job.period}
+            </span>
+
+            <strong>{job.role}</strong>
+
+            <span class="row-company">
+              {job.company}
+            </span>
+
+            <span class="row-arrow">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-banner reveal">
+      <div>
+        <p>HAVE SOMETHING GOOD IN MIND?</p>
+
+        <h2>
+          Let’s make it<br />
+          <em>intelligent.</em>
+        </h2>
+      </div>
+
+      <a
+        class="neon-button"
+        href={`mailto:${portfolioProfile.email}`}
+      >
+        Start a conversation
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <span class="contact-watermark" aria-hidden="true">
+        H.
+      </span>
+    </section>
+
+    <PortfolioFooter />
+  </main>
 </Layout>
+
+<style>
+  .hero-signature {
+    width: min(100%, 560px);
+    margin: 12px 0 20px;
+    color: var(--accent, currentColor);
+  }
+
+  .hero-signature :global(.hello-ram-signature) {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  @media (max-width: 768px) {
+    .hero-signature {
+      width: min(100%, 420px);
+      margin: 10px 0 16px;
+    }
+  }
+</style>

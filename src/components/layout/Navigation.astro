@@ -11,7 +11,7 @@ const { items = [] }: { items: (keyof typeof menu)[] } = Astro.props as {
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const menu = {
-  about: { name: "About Me", path: base + "/about-me" },
+  about: { name: "About", path: base + "/about/" },
   blog: {
     name: "Blog",
     path: base + "/blog/",

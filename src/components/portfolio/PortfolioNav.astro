@@ -1,0 +1,29 @@
+---
+import { portfolioBase, portfolioProfile } from "../../utils/portfolio";
+import HelloRamLogo from "./HelloRamLogo.astro";
+
+const { active = "home" } = Astro.props;
+const links = [
+  { id: "home", label: "Home", href: portfolioBase },
+  { id: "projects", label: "Projects", href: `${portfolioBase}projects/` },
+  { id: "about", label: "About", href: `${portfolioBase}about/` },
+  { id: "blog", label: "Writing", href: `${portfolioBase}blog/` },
+];
+---
+
+<header class="portfolio-nav">
+  <HelloRamLogo href={portfolioBase} />
+  <nav aria-label="Main navigation">
+    {links.map((link) => (
+      <a href={link.href} aria-current={active === link.id ? "page" : undefined}>{link.label}</a>
+    ))}
+  </nav>
+  <a class="nav-contact" href={`mailto:${portfolioProfile.email}`}>Let’s talk <span aria-hidden="true">↗</span></a>
+  <details class="mobile-nav">
+    <summary aria-label="Open navigation"><span></span><span></span></summary>
+    <nav aria-label="Mobile navigation">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      <a href={`mailto:${portfolioProfile.email}`}>Email Hayram</a>
+    </nav>
+  </details>
+</header>

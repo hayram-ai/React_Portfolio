@@ -8,11 +8,12 @@ import ListPosts from "../components/blog/ListPosts.astro";
 import NavigationArticles from "../components/layout/NavigationArticles.astro";
 import Share from "../components/ui/Share.astro";
 const { frontmatter } = Astro.props;
-const currentUrl = `${Astro.site}${Astro.url.pathname}`;
+const currentUrl = Astro.url.href;
 const tweetText = encodeURIComponent(
-  `"${frontmatter.title}" - by ${frontmatter.author} | EFEELE`
+  `"${frontmatter.title}" - by ${frontmatter.author} | Hayram`
 );
 import Heading from "../components/ui/Heading.astro";
+import { assetPath, portfolioBase } from "../utils/portfolio";
 ---
 
 <script>
@@ -95,13 +96,13 @@ import Heading from "../components/ui/Heading.astro";
             <div
               aria-label="Photo of Fernando Aldair López Ponce (EFEELE) for the blog"
               class="size-10 bg-cover bg-center rounded-full drop-shadow-lg"
-              style="background-image: url(/images/efeeleprofile.webp);"
+              style={`background-image: url(${assetPath("/images/profile1.jpg")});`}
             >
             </div>
             <a
               id={frontmatter.title}
               class="leading-0 text-sm font-semibold items-center gap-3 text-blacktext dark:text-riptide-50"
-              href="/blog"
+              href={`${portfolioBase}blog/`}
               >{frontmatter.author}
             </a>
           </div>
@@ -114,7 +115,7 @@ import Heading from "../components/ui/Heading.astro";
           frontmatter.image?.url && (
             <img
               class="w-full rounded-xl"
-              src={frontmatter.image.url}
+              src={assetPath(frontmatter.image.url)}
               alt={frontmatter.image.alt || "Article image"}
             />
           )
